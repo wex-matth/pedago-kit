@@ -1,0 +1,28 @@
+name: Build and Release Pedago-Kit
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create Skill ZIP and Full Kit ZIP
+        run: |
+          zip -r pedago-master.zip pedago-master/ -x "*.DS_Store" -x "__MACOSX/*"
+          zip -r pedago-kit-complet.zip README.md 00-GUIDE-DEMARRAGE.md pedago-master/ -x "*.DS_Store" -x "__MACOSX/*"
+
+      - name: Attach archives to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            pedago-master.zip
+            pedago-kit-complet.zip

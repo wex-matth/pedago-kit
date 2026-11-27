@@ -1,0 +1,17 @@
+# Fichiers système macOS & Windows
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# Livrables de formations générés lors des tests locaux (ne pas publier dans le template)
+PROD-*.md
+
+# Archives générées localement avant release GitHub
+*.zip
+
+# Dossiers éditeurs / IDE
+.vscode/
+.idea/
